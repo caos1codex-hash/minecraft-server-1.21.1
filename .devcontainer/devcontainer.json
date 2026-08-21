@@ -1,0 +1,38 @@
+{
+  "name": "Minecraft Server 1.21.1",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "forwardPorts": [25565],
+  "portsAttributes": {
+    "25565": {
+      "label": "Minecraft Server",
+      "onAutoForward": "notify",
+      "protocol": "tcp"
+    }
+  },
+  "postCreateCommand": "sudo -u minecraft /home/minecraft/scripts/setup-server.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["redhat.vscode-yaml"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    },
+    "codespaces": {
+      "openFiles": [
+        "server.properties",
+        "README.md"
+      ]
+    }
+  },
+  "remoteUser": "minecraft",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "installMaven": false,
+      "installGradle": false
+    }
+  }
+}
